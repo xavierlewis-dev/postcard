@@ -7,7 +7,7 @@ on:
 jobs:
   postcard:
     runs-on: ubuntu-latest
-    default:
+    defaults:
       run:
         working-directory: api
     steps:
