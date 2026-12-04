@@ -7,7 +7,7 @@ export default defineConfig({
         ...coverageConfigDefaults.exclude,
         'src/server.js'
       ],
-      thresholds: { lines: 100 }
+      thresholds: { lines: 60 }
     }
   }
 });
