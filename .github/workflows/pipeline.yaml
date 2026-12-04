@@ -4,6 +4,9 @@ on:
   push:
     branches: [master]
 
+env:
+  IMAGE: us-west1-docker.pkg.dev/myfirstsdevproject/postcard/api
+
 jobs:
   postcard:
     runs-on: ubuntu-latest
@@ -18,3 +21,13 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run test
+
+      - uses: google-github-actions/auth@v3
+        with: 
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+      - uses: google-github-actions/setup-gcloud@v3
+      - run: gcloud auth configure-docker us-west1-docker.pkg.dev
+
+      - run: docker build -t $IMAGE:$GITHUB_SHA api
+      - run: docker push $IMAGE:$GITHUB_SHA
