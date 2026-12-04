@@ -31,3 +31,10 @@ jobs:
 
       - run: docker build -t $IMAGE:$GITHUB_SHA .
       - run: docker push $IMAGE:$GITHUB_SHA
+
+      - run: |
+          gcloud run deploy postcard-api \
+          --image $IMAGE:$GITHUB_SHA \
+          --region us-west1 \
+          --allow-unauthenticated \
+          --set-env-vars APP_VERSION=$GITHUB_SHA
